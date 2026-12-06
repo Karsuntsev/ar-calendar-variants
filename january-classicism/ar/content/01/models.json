@@ -1,0 +1,11 @@
+{
+  "moscow-2027-01": [
+    {
+      "id": "moscow-2027-01__maquette",
+      "label": "Эскизная модель",
+      "url": "models/moscow-2027-01/maquette.glb",
+      "thumbnail": null,
+      "isDefault": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/moscow-2027-01_luminance.jpg",
+  "metadata": null,
+  "name": "moscow-2027-01",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 151,
+    "width": 1256,
+    "height": 1675,
+    "isRotated": true,
+    "originalWidth": 1256,
+    "originalHeight": 1976
+  },
+  "resources": {
+    "originalImage": "moscow-2027-01_original.jpg",
+    "croppedImage": "moscow-2027-01_cropped.jpg",
+    "thumbnailImage": "moscow-2027-01_thumbnail.jpg",
+    "luminanceImage": "moscow-2027-01_luminance.jpg"
+  },
+  "created": 1796563290998,
+  "updated": 1796563290998
+}

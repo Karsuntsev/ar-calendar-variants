@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Печатный лист A3</title>
+  <link rel="stylesheet" href="./print.css">
+  <script defer src="./qrcode.js"></script>
+  <script type="module" src="./print.js"></script>
+</head>
+<body>
+  <main>
+    <form class="controls">
+      <div class="field">
+        <label for="month">Месяц</label>
+        <select id="month" disabled></select>
+      </div>
+      <div class="field url-field">
+        <label for="edition-url">HTTPS-адрес WebAR</label>
+        <input id="edition-url" type="url" autocomplete="off" spellcheck="false"
+               placeholder="https://…" aria-describedby="status">
+      </div>
+      <button id="print" type="button" disabled>Печать A3</button>
+      <p id="status" role="status">Загружается календарь…</p>
+      <a class="cover" href="./cover.jpg" target="_blank" rel="noopener">Обложка</a>
+    </form>
+
+    <figure class="sheet" hidden>
+      <div id="qr" role="img" aria-label="QR-код WebAR" hidden></div>
+    </figure>
+  </main>
+</body>
+</html>

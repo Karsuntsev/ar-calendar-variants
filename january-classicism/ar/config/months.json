@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "months": {
+    "01": {
+      "month": 1,
+      "title": "Январь",
+      "building": "Большой театр",
+      "demo": true,
+      "calendar": "content/01/calendar.json",
+      "models": "content/01/models.json",
+      "buildings": "content/01/buildings.json"
+    }
+  }
+}

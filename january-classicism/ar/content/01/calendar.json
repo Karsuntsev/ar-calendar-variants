@@ -1,0 +1,35 @@
+{
+  "activeMarker": "moscow-2027-01",
+  "year": 2027,
+  "month": 1,
+  "demoDay": null,
+  "subjectLabel": "Большой театр · Эскизная модель",
+  "layout": {
+    "frame": false,
+    "accent": "#db6f22",
+    "background": "#ffffff"
+  },
+  "placement": {
+    "modelId": "moscow-2027-01__maquette",
+    "tiltX": 9,
+    "rotationY": -10,
+    "rollZ": 0,
+    "scaleFactor": 1.366667,
+    "offset": [
+      0,
+      -0.284943
+    ],
+    "lift": 0.14
+  },
+  "paperArtwork": {
+    "src": "content/01/paper-ar.jpg",
+    "width": 2105,
+    "height": 2977,
+    "marker": {
+      "x": 215,
+      "y": 688,
+      "width": 1675,
+      "height": 1256
+    }
+  }
+}
