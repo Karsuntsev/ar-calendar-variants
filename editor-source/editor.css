@@ -1,0 +1,37 @@
+:root{font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:#203128;background:#eef0ec}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(16px,4vw,48px);background:#fff;border-bottom:1px solid #d6ddd5}
+h1{font-size:clamp(22px,3vw,30px);margin:0 0 3px}
+header p{margin:0;color:#526357}
+header p[data-error]{color:#972f29}
+.actions,.tabs{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.actions a{color:#264c39;padding:7px 4px;white-space:nowrap}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid #315742;border-radius:6px;padding:8px 13px;background:#315742;color:white;white-space:nowrap}
+button:disabled{opacity:.55;cursor:default}
+button.secondary,.tabs button{background:#fff;color:#284937;border-color:#95a79a}
+.tabs button[aria-pressed=true]{color:white;background:#315742;border-color:#315742}
+main{max-width:1450px;margin:auto;padding:20px clamp(16px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:20px;align-items:start}
+.preview,.preview-area{min-width:0}
+.tabs{margin-bottom:10px}
+.preview-area{display:grid;place-items:center;min-height:300px;background:#dce1db;border:1px solid #c8d2c8;border-radius:8px;overflow:hidden}
+#model-view{height:clamp(300px,62vh,680px)}
+#scene{width:100%;height:100%;display:block}
+#paper{width:min(95%,440px);height:auto;display:block;margin:12px auto;box-shadow:0 2px 9px #223a2529}
+.hint{margin:0;color:#526357;font-size:.88rem}
+form{display:grid;gap:12px}
+.controls{display:grid;gap:12px;min-width:0}
+.controls .wide{grid-column:span 2}
+fieldset{min-width:0;border:1px solid #ccd7cc;border-radius:8px;background:#fff;margin:0;padding:13px 15px 15px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+legend{font-weight:650;padding:0 4px}
+label{display:flex;flex-direction:column;gap:4px}
+label input,label select{min-width:0;width:100%;height:34px;border:1px solid #aebdb0;border-radius:5px;padding:3px 7px;background:white;color:#203128}
+label input[type=color]{padding:2px 4px}
+label input[type=file]{padding:4px;height:auto;font-size:.84rem}
+label.wide{grid-column:span 2}
+label.check{flex-direction:row;align-items:center;align-self:end;height:34px;gap:7px}
+label.check input{width:18px;height:18px;flex-shrink:0}
+fieldset .secondary{align-self:end;white-space:normal;line-height:1.15;height:34px;padding:3px}
+@media(max-width:800px){main{grid-template-columns:1fr}header{align-items:flex-start}#model-view{height:44vh}}

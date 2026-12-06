@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактор AR-календаря</title>
+  <script type="module" crossorigin src="./assets/index-CFd3wE5S.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CrDpsq8C.css">
+</head>
+<body>
+  <header>
+    <div><h1 id="edition">Редактор AR-календаря</h1><p id="status" role="status">Загрузка материалов…</p></div>
+    <div class="actions"><a href="./content/">Макет и карточки</a><a id="viewer-link" href="../?month=01" target="_blank" rel="noopener">Открыть AR</a><a id="print-link" href="../print/?month=01" target="_blank" rel="noopener">Печатный лист</a><button type="submit" form="settings" id="save" disabled>Сохранить</button></div>
+  </header>
+  <main>
+    <section class="preview" aria-label="Предпросмотр">
+      <div class="tabs" role="group" aria-label="Вид предпросмотра">
+        <button type="button" data-view="model" aria-pressed="true">Модель на маркере</button>
+        <button type="button" data-view="paper" aria-pressed="false">Печатный лист</button>
+      </div>
+      <div id="model-view" class="preview-area"><canvas id="scene" aria-label="Привязка 3D-модели к маркеру"></canvas></div>
+      <div id="paper-view" class="preview-area" hidden><img id="paper" alt="Печатный лист выбранного месяца"></div>
+    </section>
+    <aside class="controls">
+    <fieldset>
+      <legend>Лист календаря</legend>
+      <label class="wide">Месяц<select id="month" disabled></select></label>
+      <label class="wide">HTTPS-адрес AR для QR-кода<input id="viewer-url" type="url" placeholder="https://…/"></label>
+      <p class="wide hint" id="month-state"></p>
+    </fieldset>
+    <form id="materials">
+      <fieldset>
+        <legend>Материалы</legend>
+        <label>Рисунок-маркер<input name="image" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"></label>
+        <label>3D-модель<input name="model" type="file" accept=".glb,model/gltf-binary"></label>
+        <button type="submit" class="wide">Импортировать</button>
+      </fieldset>
+    </form>
+    <form id="settings">
+      <fieldset disabled>
+        <legend>Привязка модели</legend>
+        <label>Сдвиг по X<input name="x" type="number" min="-1" max="1" step="any" required></label>
+        <label>Сдвиг по Y<input name="y" type="number" min="-1" max="1" step="any" required></label>
+        <label>Высота над листом<input name="lift" type="number" min="-1" max="1" step="any" required></label>
+        <label>Масштаб<input name="scaleFactor" type="number" min="0.10" max="3" step="any" required></label>
+        <label>Наклон, °<input name="tiltX" type="number" min="-180" max="180" step="any" required></label>
+        <label>Поворот, °<input name="rotationY" type="number" min="-180" max="180" step="any" required></label>
+        <label>Крен, °<input name="rollZ" type="number" min="-180" max="180" step="any" required></label>
+        <button class="secondary" id="reset-model" type="button">Сбросить привязку</button>
+      </fieldset>
+      <fieldset disabled>
+        <legend>Сведения о здании в AR</legend>
+        <label class="wide">Название здания<input name="building" type="text" maxlength="160" required></label>
+        <label class="wide">Архитектор<input name="architect" type="text" maxlength="160"></label>
+      </fieldset>
+    </form>
+    </aside>
+  </main>
+</body>
+</html>

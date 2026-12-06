@@ -1,10 +1,27 @@
 (() => {
   const image = document.getElementById('image');
+  const video = document.getElementById('motion-video');
   const motion = document.getElementById('motion');
   const dates = document.getElementById('dates');
   const dateToggle = document.getElementById('date-toggle');
+  const { stories, features, assets } = calendarContent;
+  const media = typeof offlineMedia === 'undefined' ? null : offlineMedia;
+  const base = (path) => './' + path;
+  const animated = media?.animation ?? base(assets.animation);
+  const still = media?.poster ?? base(assets.poster);
+  const usesVideo = assets.animation.endsWith('.mp4');
+  document.getElementById('page-title').textContent = calendarContent.title;
+  document.title = calendarContent.title + ' — Архитектурный календарь';
+  document.getElementById('instructions').textContent = media || !features.ar
+    ? calendarContent.instructions.replace('Нажмите на фасад, чтобы открыть AR. ', '')
+    : calendarContent.instructions;
+  document.querySelectorAll('[data-ar], [data-requires-server]').forEach(control => {
+    control.hidden = Boolean(media) || !features.ar;
+  });
+  document.getElementById('date-option').hidden = !features.dates;
+  motion.hidden = !features.motion;
   function applyDateVisibility() {
-    dates.hidden = !dateToggle.checked;
+    dates.hidden = !features.dates || !dateToggle.checked;
   }
   dateToggle.addEventListener('change', applyDateVisibility);
   applyDateVisibility();
@@ -14,15 +31,20 @@
   const source = document.getElementById('source');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const catalogue = new Map(stories.map(story => [story.id, story]));
-  const media = typeof offlineMedia === 'undefined' ? null : offlineMedia;
-  const animated = media?.animated ?? './calendar-motion.webp';
-  const still = media?.still ?? './calendar-static.webp';
-  let running = !reducedMotion.matches;
+  let running = features.motion && !reducedMotion.matches;
   let playbackVersion = 0;
   let trigger = null;
 
   function applyMotion() {
-    image.src = running ? animated : still;
+    image.src = running && !usesVideo ? animated : still;
+    video.hidden = !(running && usesVideo);
+    if (video.hidden) {
+      if (video.hasAttribute('src')) video.pause();
+    } else {
+      video.muted = true;
+      if (video.getAttribute('src') !== animated) video.src = animated;
+      video.play().catch(() => { video.hidden = true; });
+    }
     document.body.classList.toggle('paused', !running);
     motion.textContent = running ? 'Остановить анимацию' : 'Запустить анимацию';
   }
@@ -32,7 +54,7 @@
     applyMotion();
   });
   reducedMotion.addEventListener('change', event => {
-    running = !event.matches;
+    running = features.motion && !event.matches;
     applyMotion();
   });
   image.addEventListener('error', () => {
@@ -53,18 +75,31 @@
     button.setAttribute('aria-label', `${story.day} января. ${story.heading}`);
     dates.append(button);
   }
+  const extra = document.getElementById('extra-stories');
+  for (const story of stories.filter(record => record.id.startsWith('note-'))) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'control';
+    button.dataset.story = story.id;
+    button.textContent = story.heading;
+    extra.append(button);
+  }
+  extra.hidden = !extra.childElementCount;
 
   function showStory(story, from) {
     trigger = from;
     document.getElementById('story-date').textContent = story.day
-      ? `${story.day} января ${story.year} года` : 'Большой театр · Январь';
+      ? `${story.day} января${story.year ? ' ' + story.year + ' года' : ''}` : calendarContent.title;
     document.getElementById('story-title').textContent = story.heading;
     document.getElementById('story-body').textContent = story.text;
-    source.href = story.source;
-    source.textContent = story.sourceName;
+    source.hidden = !story.source;
+    source.href = story.source || '#';
+    source.textContent = story.sourceName || 'Источник';
     audioStatus.hidden = true;
-    audio.src = media?.voice[story.id] ?? `./audio/${story.id}.mp3?voice=2`;
+    audio.hidden = !features.voice || !story.audio;
     dialog.showModal();
+    if (audio.hidden) return;
+    audio.src = media?.audio[story.id] ?? base(story.audio);
     const version = ++playbackVersion;
     audio.play().catch(() => {
       if (version !== playbackVersion || !dialog.open) return;

@@ -1,3 +1,5 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
 *.pdf binary
 *.mp4 binary
 *.mp3 binary

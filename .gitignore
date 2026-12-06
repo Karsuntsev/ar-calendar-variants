@@ -1,2 +1,5 @@
 node_modules/
 source/dist/
+.calendar-private/
+.calendar-write.lock
+source/motion/build/

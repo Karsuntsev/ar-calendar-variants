@@ -6,7 +6,7 @@
   <meta name="description" content="Январский лист архитектурного календаря. Анимация Большого театра, истории по датам и озвучка.">
   <title>Январь · Классицизм — Архитектурный календарь</title>
   <link rel="stylesheet" href="./calendar.css">
-  <script defer src="./stories.js"></script>
+  <script defer src="./content-data.js"></script>
   <script defer src="./calendar.js"></script>
 </head>
 <body>
@@ -14,14 +14,14 @@
     <header>
       <div>
         <p class="edition">Архитектурные стили · 2027</p>
-        <h1>Январь. Классицизм</h1>
+        <h1 id="page-title">Январь. Классицизм</h1>
       </div>
       <div class="actions">
         <button id="motion" class="control" type="button">Остановить анимацию</button>
         <a id="download" class="control" download href="./january-classicism-offline.html">Скачать показ</a>
       </div>
     </header>
-    <p class="instructions">Нажмите на фасад, чтобы открыть AR. Заголовок, портрет и «Факты» открывают озвученные карточки.</p>
+    <p class="instructions" id="instructions">Нажмите на фасад, чтобы открыть AR. Заголовок, портрет и «Факты» открывают озвученные карточки.</p>
     <div class="options">
       <label id="date-option"><input id="date-toggle" type="checkbox" checked> Истории по датам</label>
       <button class="control" data-story="facade" type="button">История фасада</button>
@@ -30,11 +30,13 @@
     <section class="sheet" aria-label="Интерактивный лист января">
       <img id="image" src="./calendar-static.webp" width="670" height="924" alt="Календарный лист с Большим театром, портретом Осипа Бове и датами января 2027 года">
       <button class="hotspot classicism" data-story="classicism" type="button" aria-label="Послушать о признаках классицизма"></button>
-      <a class="hotspot facade" id="facade-ar" href="./ar/?month=01" aria-label="Открыть модель Большого театра в AR"></a>
+      <video id="motion-video" muted loop playsinline hidden aria-label="Анимация календарного листа"></video>
+      <a class="hotspot facade" id="facade-ar" data-ar href="./ar/?month=01" aria-label="Открыть модель Большого театра в AR"></a>
       <button class="hotspot portrait" data-story="bove" type="button" aria-label="Послушать об Осипе Бове"><span class="portrait-motion" aria-hidden="true"></span></button>
       <div id="dates" role="group" aria-label="Истории на каждый день января"></div>
       <button class="hotspot facts" data-story="facts" type="button" aria-label="Послушать факты о Большом театре"></button>
     </section>
+    <div id="extra-stories" class="presentation-files" aria-label="Дополнительные карточки" hidden></div>
     <footer id="presentation-files" class="presentation-files">
       <a class="control" href="./calendar-unified-design.pdf" download>Презентация · PDF</a>
       <a class="control" href="./january-classicism-loop.mp4" download>Ролик · MP4</a>

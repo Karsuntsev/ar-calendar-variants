@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Макет и карточки · редактор календаря</title>
+  <link rel="stylesheet" href="./editor.css">
+  <script defer src="./editor.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Макет и карточки</h1>
+      <nav><a href="../?month=01">Модель и ракурс</a> <a href="../../../" target="_blank" rel="noopener">Открыть календарь</a></nav>
+    </header>
+    <p id="status" role="status">Загрузка настроек…</p>
+    <form id="form">
+      <fieldset id="sheet-fields" disabled>
+        <legend>Лист и функции</legend>
+        <label>Заголовок <input name="title" maxlength="90" required></label>
+        <label>Подсказка на странице <textarea name="instructions" maxlength="240" rows="2"></textarea></label>
+        <div class="switches">
+          <label><input type="checkbox" name="motion"> Анимация</label>
+          <label><input type="checkbox" name="ar"> Режим AR</label>
+          <label><input type="checkbox" name="voice"> Озвучка</label>
+          <label><input type="checkbox" name="dates"> Истории по датам</label>
+        </div>
+        <label>Статичный лист <input name="poster" type="file" accept=".webp,.jpg,.jpeg,.png"></label>
+        <label>Анимация листа <input name="animation" type="file" accept=".mp4,.webp"></label>
+        <p>Загружай лист целиком с той же компоновкой. Маркер и печатная версия меняются в разделе «Модель и ракурс».</p>
+      </fieldset>
+      <fieldset id="story-fields" disabled>
+        <legend>Карточки</legend>
+        <label>Что редактируем <select id="cards"></select></label>
+        <div id="card-details" hidden>
+          <label>Заголовок <input name="heading" maxlength="120"></label>
+          <label>Год события <input name="year" type="number" min="1" max="9999"></label>
+          <label>Текст <textarea name="text" rows="5" maxlength="4000"></textarea></label>
+          <label>Название источника <input name="sourceName" maxlength="160"></label>
+          <label>Ссылка на источник <input name="source" type="url" maxlength="1200"></label>
+          <label>Новая озвучка <input name="audio" type="file" accept=".mp3,audio/mpeg"></label>
+          <p>При замене текста загрузите подходящий MP3. Иначе карточка будет показана с новым текстом без старой записи.</p>
+        </div>
+      </fieldset>
+      <button id="save" type="submit" disabled>Сохранить</button>
+    </form>
+  </main>
+</body>
+</html>
