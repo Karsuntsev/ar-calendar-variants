@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <base href="%BASE_URL%">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#172623">
+    <title>Архитектурный календарь</title>
+</head>
+<body>
+    <canvas id="camerafeed" aria-hidden="true"></canvas>
+    <section id="camera-recovery" class="calendar-ui" aria-label="Запуск камеры" hidden>
+        <p id="camera-recovery-message" role="alert"></p>
+        <a class="calendar-button" href="../">К макету</a>
+        <button id="camera-recovery-action" class="calendar-button calendar-button--primary" type="button">Повторить</button>
+    </section>
+
+    <section id="calendar-hud" class="calendar-ui" aria-label="Режим дополненной реальности" hidden>
+        <div class="calendar-hud__reticle" aria-hidden="true"></div>
+        <footer class="calendar-hud__footer">
+            <p id="calendar-guide" aria-live="polite">Наведите камеру на рисунок в шапке</p>
+            <div class="calendar-hud__actions" hidden>
+                <a class="calendar-button" href="../">К макету</a>
+                <button class="calendar-button calendar-button--primary" id="calendar-inspect" type="button">Осмотреть в 3D</button>
+                <button class="calendar-button calendar-button--effect" id="calendar-replay-animation" type="button" hidden>Повторить эффект</button>
+            </div>
+        </footer>
+    </section>
+
+<script src="./external/xr/xr.js" async data-preload-chunks="slam"></script>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

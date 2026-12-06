@@ -1,0 +1,51 @@
+/* Шрифт интерфейса — TT Firs Neue. Файлы лежат рядом, в src/fonts/, и хранятся в
+   репозитории: у любого разработчика после клона шрифт работает сразу, ничего
+   докладывать не нужно. Vite хэширует woff2 в dist/assets/ и сам подставляет
+   base-префикс.
+
+   Подключены только четыре начертания, которые реально использует UI
+   (400/500/600/700) — ~124 КБ. Остальные начертания семейства (курсивы,
+   Thin/Black и прочее) в интерфейсе не нужны.
+
+   Шрифт коммерческий (TypeType). Комплект, который пришёл с этими файлами,
+   лицензионного текста не содержит — если лицензия не позволяет публикацию
+   файлов, набор нужно заменить: положить файлы в private/font/ (эта папка в git
+   не попадает) и поправить пути ниже — остальной код менять не придётся. */
+
+:root {
+    /* Единственный токен шрифта: задан здесь, а не в ui-theme.js, потому что
+       нужен уже на стартовом экране, до загрузки JS. */
+    --ui-font: 'TT Firs Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@font-face {
+    font-family: 'TT Firs Neue';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./fonts/TTFirsNeue-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'TT Firs Neue';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('./fonts/TTFirsNeue-Medium.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'TT Firs Neue';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('./fonts/TTFirsNeue-DemiBold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'TT Firs Neue';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('./fonts/TTFirsNeue-Bold.woff2') format('woff2');
+}
